@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ejercicio 9 · Máquina de escribir con steps()</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0b0b0f;
+            color: #f5f2ed;
+        }
+        .playground {
+            display: flex;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* El texto tiene 18 caracteres: "Recursos Animados" más el punto final.
+           Con una fuente monoespaciada todos miden lo mismo, 1ch.
+
+           Paso 1 · .maquina: fuente monoespaciada, ancho de 18ch, sin salto de línea,
+                    overflow: hidden y un borde a la derecha que hará de cursor
+
+           Paso 2 · @keyframes escribir: el ancho va de 0 a 18ch, en 18 saltos con steps(18)
+
+           Paso 3 · @keyframes cursor: el borde parpadea con steps(1)
+
+           Paso 4 · Movimiento reducido */
+
+        .maquina {
+            font-size: 48px;
+        }
+
+    </style>
+</head>
+<body>
+<div class="playground">
+    <p class="maquina">Recursos Animados.</p>
+</div>
+</body>
+</html>

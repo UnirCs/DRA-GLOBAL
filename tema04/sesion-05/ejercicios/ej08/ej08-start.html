@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ejercicio 8 · Spritesheet con CSS y con JavaScript</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f2f0e8;
+            font-family: system-ui, sans-serif;
+            color: #0b0b0f;
+        }
+        .playground {
+            display: flex;
+            height: 100vh;
+            justify-content: space-around;
+            align-items: center;
+        }
+        .caja {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+        .etiqueta {
+            font-size: 14px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        /* Paso 1 · Spritesheet con CSS: img/pelota-sprite.png mide 600 x 100 px (6 fotogramas) */
+
+
+        /* Paso 2 · La misma imagen, movida con JavaScript */
+
+
+        /* Paso 3 · Movimiento reducido */
+
+    </style>
+</head>
+<body>
+<div class="playground">
+    <div class="caja">
+        <div class="sprite"></div>
+        <p class="etiqueta">CSS · steps(6)</p>
+    </div>
+    <div class="caja">
+        <div id="sprite"></div>
+        <p class="etiqueta">JS · pasa el ratón</p>
+    </div>
+</div>
+<script>
+    // Paso 2 · Mover el fondo fotograma a fotograma con setInterval
+
+
+    // Paso 4 · El movimiento reducido, también en JavaScript: matchMedia
+
+</script>
+</body>
+</html>

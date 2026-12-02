@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reto sesión 5 · Rejilla coreografiada (inicio)</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0b0b0f;
+            font-family: system-ui, sans-serif;
+            color: #f5f2ed;
+        }
+        .playground {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+        }
+        .boton {
+            border: 0;
+            border-radius: 6px;
+            padding: 12px 28px;
+            background-color: #1e98cc;
+            color: #0b0b0f;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .boton:focus-visible {
+            outline: 3px solid #f5f2ed;
+            outline-offset: 4px;
+        }
+        .rejilla {
+            display: grid;
+            grid-template-columns: repeat(3, 200px);
+            gap: 20px;
+        }
+        .tarjeta {
+            height: 140px;
+            border-radius: 12px;
+            background-color: #17171d;
+            border-top: 4px solid #1e98cc;
+            padding: 16px;
+            box-sizing: border-box;
+            font-size: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        /* Ahora mismo las seis tarjetas están siempre a la vista y el botón no hace nada.
+
+           Paso 1 · Guarda los tiempos en variables: el escalón de entrada y el de salida
+
+           Paso 2 · Estado de partida de .tarjeta: oculta y un poco más abajo
+
+           Paso 3 · Estado visible (.rejilla.visible .tarjeta), con la entrada escalonada
+
+           Paso 5 · Movimiento reducido */
+
+    </style>
+</head>
+<body>
+<div class="playground">
+    <button type="button" class="boton" id="boton">Mostrar proyectos</button>
+    <div class="rejilla" id="rejilla">
+        <div class="tarjeta">01 · Marca</div>
+        <div class="tarjeta">02 · Web</div>
+        <div class="tarjeta">03 · App</div>
+        <div class="tarjeta">04 · Editorial</div>
+        <div class="tarjeta">05 · Motion</div>
+        <div class="tarjeta">06 · Packaging</div>
+    </div>
+</div>
+<script>
+    // Paso 4 · Al pulsar el botón, pon o quita la clase visible en la rejilla y cambia el texto del botón
+
+</script>
+</body>
+</html>

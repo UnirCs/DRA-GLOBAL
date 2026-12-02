@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ejercicio 8 · Spritesheet con CSS y con JavaScript</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f2f0e8;
+            font-family: system-ui, sans-serif;
+            color: #0b0b0f;
+        }
+        .playground {
+            display: flex;
+            height: 100vh;
+            justify-content: space-around;
+            align-items: center;
+        }
+        .caja {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+        .etiqueta {
+            font-size: 14px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        /* Paso 1 · Spritesheet con CSS (4.2, Figura 2)
+           La imagen mide 600 x 100 px: 6 fotogramas de 100 x 100.
+           La caja solo deja ver 100 x 100, un fotograma cada vez. */
+        .sprite {
+            width: 100px;
+            height: 100px;
+            background-image: url('img/pelota-sprite.png');
+            background-repeat: no-repeat;
+            animation: play 0.6s steps(6) infinite;
+        }
+        @keyframes play {
+            from {
+                background-position: 0 0;
+            }
+            to {
+                background-position: -600px 0;
+            }
+        }
+
+        /* Paso 2 · La misma imagen, movida con JavaScript (4.2, Figuras 4 y 5) */
+        #sprite {
+            width: 100px;
+            height: 100px;
+            background-image: url('img/pelota-sprite.png');
+            background-repeat: no-repeat;
+            cursor: pointer;
+        }
+
+        /* Paso 3 · Movimiento reducido (2.7): la pelota se queda quieta en el primer fotograma */
+        @media (prefers-reduced-motion: reduce) {
+            .sprite {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="playground">
+    <div class="caja">
+        <div class="sprite"></div>
+        <p class="etiqueta">CSS · steps(6)</p>
+    </div>
+    <div class="caja">
+        <div id="sprite"></div>
+        <p class="etiqueta">JS · pasa el ratón</p>
+    </div>
+</div>
+<script>
+    const sprite = document.getElementById('sprite');
+    const totalFrames = 6;
+    const frameWidth = 100;
+    let currentFrame = 0;
+    let intervalo = null;
+
+    // Paso 4 · El movimiento reducido también se pregunta desde JavaScript, con matchMedia
+    const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function siguienteFrame() {
+        currentFrame = (currentFrame + 1) % totalFrames;
+        const offset = -currentFrame * frameWidth;
+        sprite.style.backgroundPosition = `${offset}px 0`;
+    }
+
+    function empezar() {
+        if (reducido) return;
+        intervalo = setInterval(siguienteFrame, 100); // 100 ms por fotograma (10 FPS)
+    }
+
+    function parar() {
+        clearInterval(intervalo);
+        intervalo = null;
+        currentFrame = 0;
+        sprite.style.backgroundPosition = '0 0';
+    }
+
+    sprite.addEventListener('mouseenter', empezar);
+    sprite.addEventListener('mouseleave', parar);
+</script>
+</body>
+</html>

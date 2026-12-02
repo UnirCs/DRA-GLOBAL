@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reto sesión 5 · Rejilla coreografiada (solución)</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0b0b0f;
+            font-family: system-ui, sans-serif;
+            color: #f5f2ed;
+        }
+        .playground {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+        }
+        .boton {
+            border: 0;
+            border-radius: 6px;
+            padding: 12px 28px;
+            background-color: #1e98cc;
+            color: #0b0b0f;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .boton:focus-visible {
+            outline: 3px solid #f5f2ed;
+            outline-offset: 4px;
+        }
+        .rejilla {
+            display: grid;
+            grid-template-columns: repeat(3, 200px);
+            gap: 20px;
+        }
+        .tarjeta {
+            height: 140px;
+            border-radius: 12px;
+            background-color: #17171d;
+            border-top: 4px solid #1e98cc;
+            padding: 16px;
+            box-sizing: border-box;
+            font-size: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        /* Paso 1 · Los tiempos, en un solo sitio */
+        :root {
+            --escalon-entrada: 100ms;
+            --escalon-salida: 40ms;
+            --ultima: 5; /* índice de la última tarjeta: hay 6, de la 0 a la 5 */
+        }
+
+        /* Paso 2 · Estado de partida: ocultas y un poco más abajo.
+           Esta transición es la que se usa al VOLVER a este estado, es decir, en la salida:
+           corta, con ease-in y con el orden al revés (la última sale primero). */
+        .tarjeta {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 200ms ease-in, transform 200ms ease-in;
+            transition-delay: calc((var(--ultima) - var(--i)) * var(--escalon-salida));
+        }
+
+        /* Paso 3 · Estado visible: la clase la pone JavaScript en la rejilla.
+           Esta transición es la de la entrada: más larga, con ease-out
+           y en orden de lectura (la primera entra primero). */
+        .rejilla.visible .tarjeta {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 400ms ease-out, transform 400ms ease-out;
+            transition-delay: calc(var(--i) * var(--escalon-entrada));
+        }
+
+        /* Paso 5 · Movimiento reducido: sin desplazamiento y sin escalón */
+        @media (prefers-reduced-motion: reduce) {
+            .tarjeta,
+            .rejilla.visible .tarjeta {
+                transform: none;
+                transition: opacity 200ms linear;
+                transition-delay: 0s;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="playground">
+    <button type="button" class="boton" id="boton">Mostrar proyectos</button>
+    <div class="rejilla" id="rejilla">
+        <div class="tarjeta" style="--i: 0">01 · Marca</div>
+        <div class="tarjeta" style="--i: 1">02 · Web</div>
+        <div class="tarjeta" style="--i: 2">03 · App</div>
+        <div class="tarjeta" style="--i: 3">04 · Editorial</div>
+        <div class="tarjeta" style="--i: 4">05 · Motion</div>
+        <div class="tarjeta" style="--i: 5">06 · Packaging</div>
+    </div>
+</div>
+<script>
+    // Paso 4 · Un solo cambio de clase. Quién va primero y cuánto espera lo decide el CSS.
+    const boton = document.getElementById('boton');
+    const rejilla = document.getElementById('rejilla');
+
+    boton.addEventListener('click', () => {
+        rejilla.classList.toggle('visible');
+
+        if (rejilla.classList.contains('visible')) {
+            boton.textContent = 'Ocultar proyectos';
+        } else {
+            boton.textContent = 'Mostrar proyectos';
+        }
+    });
+</script>
+</body>
+</html>

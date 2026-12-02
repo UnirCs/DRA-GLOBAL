@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ejercicio 10 · Coreografía escalonada con CSS</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0b0b0f;
+            font-family: system-ui, sans-serif;
+            color: #f5f2ed;
+        }
+        .playground {
+            display: flex;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+        }
+        .lista {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            width: 420px;
+        }
+        :root {
+            --escalon: 120ms; /* tiempo entre un elemento y el siguiente */
+        }
+
+        /* Todos comparten la misma animación (4.3, Figura 9) */
+        .elemento {
+            background-color: #17171d;
+            border-left: 6px solid #1e98cc;
+            border-radius: 8px;
+            padding: 18px 24px;
+            margin-bottom: 12px;
+            font-size: 20px;
+            opacity: 0;
+            transform: translateY(-10px);
+            animation: aparecer 400ms ease-out forwards;
+            /* Paso 2 · El retraso sale de una variable: elemento 0, 1, 2... */
+            animation-delay: calc(var(--i) * var(--escalon));
+        }
+
+        @keyframes aparecer {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Paso 3 · Si el navegador sabe en qué posición está cada hermano,
+           ya no hace falta escribir --i a mano en el HTML.
+           sibling-index() empieza en 1, por eso restamos 1. */
+        @supports (animation-delay: calc(sibling-index() * 1ms)) {
+            .elemento {
+                animation-delay: calc((sibling-index() - 1) * var(--escalon));
+            }
+        }
+
+        /* Paso 4 · Movimiento reducido: aparecen todos a la vez y sin desplazarse */
+        @media (prefers-reduced-motion: reduce) {
+            .elemento {
+                animation: none;
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="playground">
+    <ul class="lista">
+        <li class="elemento" style="--i: 0">01 · Elegir duración</li>
+        <li class="elemento" style="--i: 1">02 · Elegir curva</li>
+        <li class="elemento" style="--i: 2">03 · Decidir el orden</li>
+        <li class="elemento" style="--i: 3">04 · Escalonar</li>
+        <li class="elemento" style="--i: 4">05 · Revisar el conjunto</li>
+    </ul>
+</div>
+</body>
+</html>

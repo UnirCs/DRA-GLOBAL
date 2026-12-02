@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ejercicio 11 · Coreografía con JavaScript</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0b0b0f;
+            font-family: system-ui, sans-serif;
+            color: #f5f2ed;
+        }
+        .playground {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+        }
+        .boton {
+            border: 0;
+            border-radius: 6px;
+            padding: 12px 28px;
+            background-color: #1e98cc;
+            color: #0b0b0f;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .tarjetas {
+            display: flex;
+            gap: 20px;
+            min-height: 240px;
+        }
+        .tarjeta {
+            width: 160px;
+            height: 220px;
+            border-radius: 12px;
+            display: flex;
+            align-items: flex-end;
+            padding: 16px;
+            box-sizing: border-box;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        .montana  { background: linear-gradient(160deg, #9fc5d8, #6b4e2e); }
+        .bosque   { background: linear-gradient(160deg, #d9e8a4, #3f5a1e); }
+        .ciudad   { background: linear-gradient(160deg, #c7d3e0, #2d3f55); }
+        .cuaderno { background: linear-gradient(160deg, #e8d7b5, #7a5a32); }
+
+        /* Paso 1 · Estado de partida y estado final (.animar) */
+
+
+        /* Paso 3 · Movimiento reducido */
+
+    </style>
+</head>
+<body>
+<div class="playground">
+    <button type="button" class="boton" id="boton">Mostrar tarjetas</button>
+    <div class="tarjetas">
+        <div class="tarjeta elemento montana">Montaña</div>
+        <div class="tarjeta elemento bosque">Bosque</div>
+        <div class="tarjeta elemento ciudad">Ciudad</div>
+        <div class="tarjeta elemento cuaderno">Cuaderno</div>
+    </div>
+</div>
+<script>
+    const boton = document.getElementById('boton');
+    const elementos = document.querySelectorAll('.elemento');
+
+    // Paso 1 · Entrada escalonada con setTimeout
+
+    // Paso 2 · Salida al revés y más rápida
+
+</script>
+</body>
+</html>
