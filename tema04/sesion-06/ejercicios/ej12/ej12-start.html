@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ejercicio 12 · Mi primera View Transition</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #0b0b0f;
+        font-family: system-ui, sans-serif;
+        color: #f5f2ed;
+      }
+      .playground {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        justify-content: center;
+        align-items: center;
+        gap: 40px;
+      }
+      .boton {
+        border: 0;
+        border-radius: 6px;
+        padding: 12px 28px;
+        background-color: #1e98cc;
+        color: #0b0b0f;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      /* Las dos vistas (4.4, Figura 15): solo se ve la que tiene .active */
+      .view {
+        display: none;
+        width: 520px;
+        height: 300px;
+        border-radius: 16px;
+        padding: 32px;
+        box-sizing: border-box;
+      }
+      .view.active {
+        display: block;
+      }
+      .view h1 {
+        margin: 0 0 12px;
+        font-size: 40px;
+      }
+      .view p {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.5;
+      }
+      #vista1 {
+        background: linear-gradient(160deg, #9fc5d8, #2d3f55);
+      }
+      #vista2 {
+        background: linear-gradient(160deg, #ffd2a6, #ff5c6e);
+        color: #0b0b0f;
+      }
+
+      /* Paso 2 · Duración y curva del fundido */
+
+      /* Paso 3 · Movimiento reducido */
+    </style>
+  </head>
+  <body>
+    <div class="playground">
+      <div id="vista1" class="view active">
+        <h1>Vista 1</h1>
+        <p>La lista de tus proyectos.</p>
+      </div>
+      <div id="vista2" class="view">
+        <h1>Vista 2</h1>
+        <p>El detalle de un proyecto.</p>
+      </div>
+      <button type="button" class="boton" id="cambiar">Cambiar vista</button>
+    </div>
+    <script>
+      const boton = document.getElementById("cambiar");
+      const vista1 = document.getElementById("vista1");
+      const vista2 = document.getElementById("vista2");
+
+      // El cambio de estado: una vista se va y la otra aparece
+      function cambiarVista() {
+        vista1.classList.toggle("active");
+        vista2.classList.toggle("active");
+      }
+
+      // Lo que pasa al pulsar el botón
+      function alPulsar() {
+        // Paso 1 · Cambia esta línea por la versión con startViewTransition (y su fallback)
+        cambiarVista();
+      }
+
+      boton.addEventListener("click", alPulsar);
+    </script>
+  </body>
+</html>

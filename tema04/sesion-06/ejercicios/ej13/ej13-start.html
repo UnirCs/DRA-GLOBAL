@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ejercicio 13 · De la tarjeta al detalle</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0b0b0f;
+            font-family: system-ui, sans-serif;
+            color: #f5f2ed;
+        }
+        .playground {
+            display: flex;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+        }
+        .boton {
+            border: 0;
+            border-radius: 6px;
+            padding: 12px 28px;
+            background-color: #1e98cc;
+            color: #0b0b0f;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        [hidden] {
+            display: none !important;
+        }
+
+        /* Vista lista */
+        .lista {
+            display: grid;
+            grid-template-columns: repeat(4, 160px);
+            gap: 20px;
+        }
+        .tarjeta {
+            border: 0;
+            padding: 0;
+            background: none;
+            color: inherit;
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+        .tarjeta .foto {
+            width: 160px;
+            height: 200px;
+            border-radius: 12px;
+        }
+        .tarjeta h2 {
+            margin: 10px 0 0;
+            font-size: 18px;
+        }
+
+        /* Vista detalle */
+        .detalle {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+        .detalle .foto {
+            width: 360px;
+            height: 450px;
+            border-radius: 20px;
+        }
+        .detalle-texto {
+            width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        .detalle h2 {
+            margin: 0;
+            font-size: 40px;
+        }
+        .detalle p {
+            margin: 0;
+            font-size: 18px;
+            line-height: 1.5;
+            color: #a8a8b5;
+        }
+
+        .montana  { background: linear-gradient(160deg, #9fc5d8, #6b4e2e); }
+        .bosque   { background: linear-gradient(160deg, #d9e8a4, #3f5a1e); }
+        .ciudad   { background: linear-gradient(160deg, #c7d3e0, #2d3f55); }
+        .cuaderno { background: linear-gradient(160deg, #e8d7b5, #7a5a32); }
+
+        /* Paso 2 · Ponerle nombre a la foto (view-transition-name) */
+
+
+        /* Paso 4 · Duración y curva del viaje de la foto, y movimiento reducido */
+
+    </style>
+</head>
+<body>
+<div class="playground">
+    <div class="lista" id="lista">
+        <button type="button" class="tarjeta">
+            <div class="foto montana"></div>
+            <h2>Montaña</h2>
+        </button>
+        <button type="button" class="tarjeta">
+            <div class="foto bosque"></div>
+            <h2>Bosque</h2>
+        </button>
+        <button type="button" class="tarjeta">
+            <div class="foto ciudad"></div>
+            <h2>Ciudad</h2>
+        </button>
+        <button type="button" class="tarjeta">
+            <div class="foto cuaderno"></div>
+            <h2>Cuaderno</h2>
+        </button>
+    </div>
+
+    <div class="detalle" id="detalle" hidden>
+        <div class="foto" id="detalle-foto"></div>
+        <div class="detalle-texto">
+            <h2 id="detalle-titulo"></h2>
+            <p>Aquí iría el texto del proyecto. La foto viene de la tarjeta que has pulsado.</p>
+            <button type="button" class="boton" id="volver">Volver</button>
+        </div>
+    </div>
+</div>
+<script>
+    const lista = document.getElementById('lista');
+    const detalle = document.getElementById('detalle');
+    const detalleFoto = document.getElementById('detalle-foto');
+    const detalleTitulo = document.getElementById('detalle-titulo');
+    const volver = document.getElementById('volver');
+    const tarjetas = document.querySelectorAll('.tarjeta');
+    let tarjetaPulsada = null;
+
+    // Paso 1 · Cambiar con transición, y sin ella si el navegador no conoce la API.
+    // Ahora mismo solo hace el cambio: salta de golpe.
+    function cambiarConTransicion(cambio) {
+        cambio();
+    }
+
+    // Los dos cambios de estado: de la lista al detalle y del detalle a la lista
+    function mostrarDetalle() {
+        const foto = tarjetaPulsada.querySelector('.foto');
+        const titulo = tarjetaPulsada.querySelector('h2');
+        detalleFoto.className = foto.className;
+        detalleTitulo.textContent = titulo.textContent;
+        lista.hidden = true;
+        detalle.hidden = false;
+    }
+
+    function mostrarLista() {
+        detalle.hidden = true;
+        lista.hidden = false;
+        tarjetaPulsada.focus();
+    }
+
+    function abrir(tarjeta) {
+        // Paso 3 · Nombrar solo la foto pulsada
+
+        tarjetaPulsada = tarjeta;
+        cambiarConTransicion(mostrarDetalle);
+    }
+
+    function cerrar() {
+        cambiarConTransicion(mostrarLista);
+    }
+
+    tarjetas.forEach(function (tarjeta) {
+        tarjeta.addEventListener('click', function () {
+            abrir(tarjeta);
+        });
+    });
+    volver.addEventListener('click', cerrar);
+</script>
+</body>
+</html>

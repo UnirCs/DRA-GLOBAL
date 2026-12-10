@@ -28,3 +28,12 @@ Las demos de esta carpeta son los ficheros que cita el tema (por ejemplo, «Fich
 | [`sesion-05/reto/`](sesion-05/reto/) | Una rejilla coreografiada, con su solución | 4.3 |
 
 Todo lo de esta sesión: [`sesion-05/README.md`](sesion-05/README.md)
+
+## Sesión 6 · Jueves 10 de diciembre · 4.4
+
+| Carpeta | Qué hay | Epígrafe |
+|---|---|---|
+| [`sesion-06/ejercicios/`](sesion-06/ejercicios/) | ej12 (cambiar de vista con `startViewTransition()`) y ej13 (una foto que viaja de la tarjeta al detalle con `view-transition-name`), con su solución | 4.4 |
+| [`sesion-06/reto/`](sesion-06/reto/) | Una card propia que se abre en grande con View Transitions | 4.4 |
+
+Todo lo de esta sesión: [`sesion-06/README.md`](sesion-06/README.md)
