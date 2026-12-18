@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reto 07 · La tarjeta que se levanta</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f2f0e8;
+            font-family: system-ui, sans-serif;
+            color: #0b0b0f;
+        }
+        .escena {
+            /* El contenedor de la tarjeta */
+        }
+        .tarjeta {
+            display: block;
+            width: 280px;
+            border-radius: 18px;
+            background-color: #ffffff;
+            color: inherit;
+            text-decoration: none;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+        }
+        .tarjeta .foto {
+            height: 180px;
+            background: linear-gradient(160deg, #9fc5d8, #1e98cc);
+        }
+        .tarjeta h2 {
+            margin: 20px 24px 8px;
+            font-size: 22px;
+        }
+        .tarjeta p {
+            margin: 0 24px 24px;
+            color: #6b6b78;
+            line-height: 1.5;
+        }
+
+        /* Tu reto empieza aquí:
+           1. Al pasar el ratón o llegar con el teclado, la sombra pasa del nivel 1 al nivel 3.
+           2. La tarjeta se inclina un poco en 3D y se acerca (rotateX, rotateY y translateZ).
+           3. La perspectiva va en el contenedor, no en la tarjeta.
+           4. Todo con transition en el estado base.
+           5. Con movimiento reducido, que solo cambie la sombra. */
+
+    </style>
+</head>
+<body>
+    <div class="escena">
+        <a class="tarjeta" href="#">
+            <div class="foto"></div>
+            <h2>Montaña</h2>
+            <p>Pasa el ratón o llega con el tabulador.</p>
+        </a>
+    </div>
+</body>
+</html>

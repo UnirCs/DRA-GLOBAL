@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ejercicio 15 · Ejes y perspectiva</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 40px 48px;
+        background-color: #f2f0e8;
+        font-family: system-ui, sans-serif;
+        color: #0b0b0f;
+      }
+      h2 {
+        margin: 0 0 16px;
+        font-size: 14px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #6b6b78;
+      }
+      section {
+        margin-bottom: 64px;
+      }
+      .fila {
+        display: flex;
+        gap: 72px;
+        padding: 0 48px;
+      }
+      /* El contenedor: un marco fijo que no se mueve */
+      .escena,
+      .marco {
+        width: 150px;
+        height: 150px;
+        border: 2px dashed #a8a8b5;
+        border-radius: 12px;
+      }
+      /* El hijo: la tarjeta que se transforma */
+      .tarjeta {
+        width: 100%;
+        height: 100%;
+        border-radius: 12px;
+        background-color: #1e98cc;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        font-weight: 700;
+      }
+
+      /* Los movimientos, ya preparados */
+      @keyframes mover-x {
+        from {
+          transform: translateX(-40px);
+        }
+        to {
+          transform: translateX(40px);
+        }
+      }
+      @keyframes mover-y {
+        from {
+          transform: translateY(-40px);
+        }
+        to {
+          transform: translateY(40px);
+        }
+      }
+      @keyframes mover-z {
+        from {
+          transform: translateZ(-150px);
+        }
+        to {
+          transform: translateZ(150px);
+        }
+      }
+      @keyframes girar-x {
+        from {
+          transform: rotateX(-60deg);
+        }
+        to {
+          transform: rotateX(60deg);
+        }
+      }
+      @keyframes girar-y {
+        from {
+          transform: rotateY(-60deg);
+        }
+        to {
+          transform: rotateY(60deg);
+        }
+      }
+      @keyframes girar-z {
+        from {
+          transform: rotateZ(-60deg);
+        }
+        to {
+          transform: rotateZ(60deg);
+        }
+      }
+
+      .mover-x {
+        animation: mover-x 1.2s ease-in-out infinite alternate;
+      }
+      .mover-y {
+        animation: mover-y 1.2s ease-in-out infinite alternate;
+      }
+
+      .distancia .tarjeta,
+      .marco .tarjeta {
+        animation: girar-y 1.2s ease-in-out infinite alternate;
+      }
+
+      /* Paso 1 · Mover en el eje Z */
+
+      /* Paso 2 · Girar en X, Y y Z */
+
+      /* Paso 3 · Activar la perspectiva en el contenedor */
+
+      /* Paso 4 · Tres distancias */
+
+      /* Paso 5 · ¿Dónde va la perspectiva? */
+    </style>
+  </head>
+  <body>
+    <section>
+      <h2>Mover · translate</h2>
+      <div class="fila">
+        <div class="escena"><div class="tarjeta mover-x">X</div></div>
+        <div class="escena"><div class="tarjeta mover-y">Y</div></div>
+        <div class="escena"><div class="tarjeta mover-z">Z</div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Girar · rotate</h2>
+      <div class="fila">
+        <div class="escena"><div class="tarjeta girar-x">X</div></div>
+        <div class="escena"><div class="tarjeta girar-y">Y</div></div>
+        <div class="escena"><div class="tarjeta girar-z">Z</div></div>
+      </div>
+    </section>
+
+    <section class="distancia">
+      <h2>Distancia · perspective</h2>
+      <div class="fila">
+        <div class="escena lejos"><div class="tarjeta">lejos</div></div>
+        <div class="escena medio"><div class="tarjeta">medio</div></div>
+        <div class="escena cerca"><div class="tarjeta">cerca</div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>¿Dónde va la perspectiva?</h2>
+      <div class="fila">
+        <div class="marco">
+          <div class="tarjeta en-la-tarjeta">aquí no</div>
+        </div>
+        <div class="marco"><div class="tarjeta con-funcion">función</div></div>
+      </div>
+    </section>
+  </body>
+</html>
